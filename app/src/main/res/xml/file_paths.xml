@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="pdf_work" path="pdf_work/" />
+    <cache-path name="scan_pages" path="scan_pages/" />
+    <cache-path name="scan_raw" path="scan_raw/" />
+    <files-path name="shared_pdfs" path="." />
+</paths>

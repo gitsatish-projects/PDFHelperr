@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.78"
+        android:scaleY="0.78">
+        <!-- Document Sheet -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30,22h34l14,14v50c0,2.2 -1.8,4 -4,4H30c-2.2,0 -4,-1.8 -4,-4V26C26,23.8 27.8,22 30,22z" />
+        <!-- Folded Corner -->
+        <path
+            android:fillColor="#D2E4F2"
+            android:pathData="M64,22v10c0,2.2 1.8,4 4,4h10z" />
+        <!-- Coral Accent Badge -->
+        <path
+            android:fillColor="#D64045"
+            android:pathData="M34,46h28c2.2,0 4,1.8 4,4v12c0,2.2 -1.8,4 -4,4H34c-2.2,0 -4,-1.8 -4,-4V50C30,47.8 31.8,46 34,46z" />
+        <!-- Text lines -->
+        <path
+            android:fillColor="#1B4965"
+            android:pathData="M34,73h34v3H34zM34,79h24v3H34z" />
+    </group>
+</vector>
