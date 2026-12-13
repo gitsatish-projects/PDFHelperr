@@ -7,8 +7,8 @@
 - **Category:** Productivity
 - **Tags:** PDF Reader, PDF Tools, Document Scanner, OCR, Offline PDF
 - **Contact Email:** `gitsatish@gmail.com`
-- **Privacy Policy URL (Recommended Free Host):** `https://satiiish.github.io/pdfhelperr/privacy-policy.html`
-- **Support Website URL:** `https://satiiish.github.io/pdfhelperr/support.html`
+- **Privacy Policy URL (Recommended Free Host):** `https://gitsatish-projects.github.io/PDFHelperr/privacy-policy.html`
+- **Support Website URL:** `https://gitsatish-projects.github.io/PDFHelperr/support.html`
 
 > **Inexpensive Hosting Recommendation:** Host the static files in `docs/site/` on **GitHub Pages** (free, HTTPS by default, zero server maintenance, custom domain optional) or **Cloudflare Pages** (free).
 

@@ -34,8 +34,8 @@ services:
       GOOGLE_PLAY_PACKAGE_NAME: com.satiiish.smartpdf
       GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${GOOGLE_PLAY_SERVICE_ACCOUNT_JSON:-}
       GOOGLE_PLAY_SERVICE_ACCOUNT_PATH: ${GOOGLE_PLAY_SERVICE_ACCOUNT_PATH:-}
-      PRIVACY_POLICY_URL: ${PRIVACY_POLICY_URL:-https://satiiish.github.io/pdfhelperr/privacy-policy.html}
-      SUPPORT_URL: ${SUPPORT_URL:-https://satiiish.github.io/pdfhelperr/support.html}
+      PRIVACY_POLICY_URL: ${PRIVACY_POLICY_URL:-https://gitsatish-projects.github.io/PDFHelperr/privacy-policy.html}
+      SUPPORT_URL: ${SUPPORT_URL:-https://gitsatish-projects.github.io/PDFHelperr/support.html}
     ports:
       - "8080:8080"
     healthcheck:

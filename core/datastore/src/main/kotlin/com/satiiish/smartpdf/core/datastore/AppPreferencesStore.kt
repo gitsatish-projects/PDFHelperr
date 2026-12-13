@@ -92,7 +92,7 @@ class AppPreferencesStore @Inject constructor(
         private val KEY_PRIVACY_POLICY_URL = stringPreferencesKey("privacy_policy_url")
         private val KEY_SUPPORT_URL = stringPreferencesKey("support_url")
 
-        const val DEFAULT_PRIVACY_POLICY_URL = "https://satiiish.github.io/pdfhelperr/privacy-policy.html"
-        const val DEFAULT_SUPPORT_URL = "https://satiiish.github.io/pdfhelperr/support.html"
+        const val DEFAULT_PRIVACY_POLICY_URL = "https://gitsatish-projects.github.io/PDFHelperr/privacy-policy.html"
+        const val DEFAULT_SUPPORT_URL = "https://gitsatish-projects.github.io/PDFHelperr/support.html"
     }
 }

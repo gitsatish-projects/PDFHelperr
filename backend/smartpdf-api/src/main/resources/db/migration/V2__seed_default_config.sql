@@ -18,8 +18,8 @@ SELECT
     'monthly-auto-renewing',
     TRUE,
     180,
-    'https://satiiish.github.io/pdfhelperr/privacy-policy.html',
-    'https://satiiish.github.io/pdfhelperr/support.html',
+    'https://gitsatish-projects.github.io/PDFHelperr/privacy-policy.html',
+    'https://gitsatish-projects.github.io/PDFHelperr/support.html',
     'gitsatish@gmail.com'
 WHERE NOT EXISTS (
     SELECT 1 FROM app_config WHERE package_name = 'com.satiiish.smartpdf'

@@ -7,7 +7,7 @@
    - Feature Graphic (1024x500 PNG)
    - Phone screenshots (capture from emulator/device)
 3. Copy Store Listing text from `docs/playstore/STORE_LISTING.md`.
-4. Publish `docs/site/` to GitHub Pages (`https://satiiish.github.io/pdfhelperr/`) and enter the Privacy Policy URL in Play Console.
+4. Publish `docs/site/` to GitHub Pages (`https://gitsatish-projects.github.io/PDFHelperr/`) via the included `.github/workflows/pages.yml` workflow and enter the Privacy Policy URL in Play Console.
 5. Complete **Data Safety** and **Content Rating** using `docs/playstore/DATA_SAFETY_AND_RATING.md`.
 
 ## 2. Subscription Product Configuration

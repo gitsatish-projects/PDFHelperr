@@ -37,8 +37,8 @@ data class AppConfig(
     val subscriptionBasePlanId: String = BillingConstants.SUBSCRIPTION_BASE_PLAN_ID,
     val adsEnabled: Boolean = true,
     val interstitialCooldownSeconds: Int = 180,
-    val privacyPolicyUrl: String = "https://satiiish.github.io/pdfhelperr/privacy-policy.html",
-    val supportUrl: String = "https://satiiish.github.io/pdfhelperr/support.html",
+    val privacyPolicyUrl: String = "https://gitsatish-projects.github.io/PDFHelperr/privacy-policy.html",
+    val supportUrl: String = "https://gitsatish-projects.github.io/PDFHelperr/support.html",
     val supportEmail: String = "gitsatish@gmail.com"
 )
 
