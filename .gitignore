@@ -19,6 +19,7 @@ captures/
 *.keystore
 signing.properties
 keystore.properties
+release.properties
 
 # Backend & secrets
 backend/smartpdf-api/target/

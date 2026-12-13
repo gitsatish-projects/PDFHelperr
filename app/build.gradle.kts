@@ -15,10 +15,18 @@ val keystoreProps = Properties().apply {
     }
 }
 
+val releasePropsFile = rootProject.file("release.properties")
+val releaseProps = Properties().apply {
+    if (releasePropsFile.exists()) {
+        releasePropsFile.inputStream().use { load(it) }
+    }
+}
+
 fun resolveConfig(propName: String, envName: String, defaultValue: String = ""): String {
+    val fromReleaseProps = releaseProps.getProperty(propName)
     val fromProp = project.findProperty(propName)?.toString()
     val fromEnv = System.getenv(envName)
-    return listOf(fromProp, fromEnv).firstOrNull { !it.isNullOrBlank() } ?: defaultValue
+    return listOf(fromReleaseProps, fromProp, fromEnv).firstOrNull { !it.isNullOrBlank() } ?: defaultValue
 }
 
 val prodApiUrl = resolveConfig("SMARTPDF_PROD_API_URL", "SMARTPDF_PROD_API_URL", "https://api.example.invalid/")
