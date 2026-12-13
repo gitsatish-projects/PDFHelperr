@@ -26,7 +26,15 @@ class ConsentManager @Inject constructor(
         UserMessagingPlatform.getConsentInformation(context)
     }
 
-    private val _consentState = MutableStateFlow(ConsentUiState())
+    private val _consentState = MutableStateFlow(
+        ConsentUiState(
+            canRequestAds = runCatching { consentInformation.canRequestAds() }.getOrDefault(false),
+            isPrivacyOptionsRequired = runCatching {
+                consentInformation.privacyOptionsRequirementStatus ==
+                    ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+            }.getOrDefault(false)
+        )
+    )
     val consentState: StateFlow<ConsentUiState> = _consentState.asStateFlow()
 
     fun gatherConsent(activity: Activity, onCompleted: () -> Unit = {}) {

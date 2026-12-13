@@ -2,6 +2,7 @@ package com.satiiish.smartpdf.di
 
 import com.satiiish.smartpdf.BuildConfig
 import com.satiiish.smartpdf.core.network.BackendEnvironmentConfig
+import com.satiiish.smartpdf.domain.model.AppFeatureFlags
 import com.satiiish.smartpdf.monetization.ads.AdRuntimeConfig
 import dagger.Module
 import dagger.Provides
@@ -12,6 +13,12 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AppConfigModule {
+
+    @Provides
+    @Singleton
+    fun provideAppFeatureFlags(): AppFeatureFlags = AppFeatureFlags(
+        billingEnabled = BuildConfig.BILLING_ENABLED
+    )
 
     @Provides
     @Singleton

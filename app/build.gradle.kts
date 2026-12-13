@@ -40,6 +40,10 @@ val prodAdsConfigured = prodAdmobAppId.isNotBlank() &&
     prodAdmobBanner.isNotBlank() &&
     prodAdmobInterstitial.isNotBlank()
 
+val prodBillingConfigured = prodApiUrl.isNotBlank() &&
+    !prodApiUrl.contains("api.example.invalid") &&
+    prodHmacSecret.isNotBlank()
+
 android {
     namespace = "com.satiiish.smartpdf"
     compileSdk = 36
@@ -73,6 +77,7 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"$devApiUrl\"")
             buildConfigField("String", "CLIENT_HMAC_SECRET", "\"$devHmacSecret\"")
             buildConfigField("boolean", "ADS_CONFIGURED", "true")
+            buildConfigField("boolean", "BILLING_ENABLED", "true")
             // Google Mobile Ads official test unit IDs for debug builds only
             buildConfigField("String", "ADMOB_BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"ca-app-pub-3940256099942544/1033173712\"")
@@ -93,6 +98,7 @@ android {
             buildConfigField("String", "API_BASE_URL", "\"$prodApiUrl\"")
             buildConfigField("String", "CLIENT_HMAC_SECRET", "\"$prodHmacSecret\"")
             buildConfigField("boolean", "ADS_CONFIGURED", prodAdsConfigured.toString())
+            buildConfigField("boolean", "BILLING_ENABLED", prodBillingConfigured.toString())
             buildConfigField("String", "ADMOB_BANNER_ID", "\"$prodAdmobBanner\"")
             buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"$prodAdmobInterstitial\"")
             buildConfigField("String", "ADMOB_REWARDED_ID", "\"$prodAdmobRewarded\"")

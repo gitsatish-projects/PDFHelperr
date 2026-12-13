@@ -11,6 +11,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.satiiish.smartpdf.core.filemanager.SafFileManager
 import com.satiiish.smartpdf.core.ui.PdfHelperrTheme
+import com.satiiish.smartpdf.domain.model.AppFeatureFlags
 import com.satiiish.smartpdf.domain.model.ThemeMode
 import com.satiiish.smartpdf.domain.repository.EntitlementRepository
 import com.satiiish.smartpdf.domain.repository.RemoteConfigRepository
@@ -31,6 +32,7 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var consentManager: ConsentManager
     @Inject lateinit var adController: AdController
     @Inject lateinit var safFileManager: SafFileManager
+    @Inject lateinit var featureFlags: AppFeatureFlags
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -40,8 +42,10 @@ class MainActivity : ComponentActivity() {
         val externalPdfUri = extractPdfUri(intent)
 
         lifecycleScope.launch {
-            remoteConfigRepository.syncConfig()
-            entitlementRepository.refreshFromBackend()
+            if (featureFlags.billingEnabled) {
+                remoteConfigRepository.syncConfig()
+                entitlementRepository.refreshFromBackend()
+            }
             val entitlement = entitlementRepository.observeEntitlement().first()
             val config = remoteConfigRepository.observeAppConfig().first()
             if (!entitlement.isPremium) {

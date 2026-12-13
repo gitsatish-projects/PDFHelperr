@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":domain:repository"))
     implementation(project(":domain:entitlement"))
     implementation(project(":monetization:ads"))
+    implementation(project(":monetization:consent"))
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.hilt.navigation.compose)
     implementation(libs.hilt.android)

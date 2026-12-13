@@ -2,6 +2,8 @@
 
 ## 1. Data Safety Form Answers (Play Console)
 
+> **v1.0.0 Ads-Only Launch Note:** When `BILLING_ENABLED = false` (no backend URL configured yet), the app does **not** expose subscriptions or send `installationId`/purchase tokens to any backend. Declare **only** AdMob (Advertising ID + App info/diagnostics) in Data Safety and **No** for Digital Purchases until you enable subscriptions with your deployed backend.
+
 ### Does your app collect or share any of the required user data types?
 **Yes** — ONLY if ads or subscription verification are active (because AdMob SDK collects advertising/diagnostic signals on the free tier, and subscription purchase tokens are transmitted to the verification backend). **Zero PDF document contents or personal files are ever collected or shared.**
 

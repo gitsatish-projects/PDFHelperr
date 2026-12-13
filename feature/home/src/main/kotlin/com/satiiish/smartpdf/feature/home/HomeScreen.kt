@@ -26,6 +26,7 @@ import com.satiiish.smartpdf.core.ui.DocumentItemCard
 import com.satiiish.smartpdf.core.ui.PdfToolCard
 import com.satiiish.smartpdf.domain.entitlement.EntitlementEvaluator
 import com.satiiish.smartpdf.domain.model.AppConfig
+import com.satiiish.smartpdf.domain.model.AppFeatureFlags
 import com.satiiish.smartpdf.domain.model.EntitlementState
 import com.satiiish.smartpdf.domain.model.RecentDocument
 import com.satiiish.smartpdf.domain.repository.DocumentHistoryRepository
@@ -33,6 +34,7 @@ import com.satiiish.smartpdf.domain.repository.EntitlementRepository
 import com.satiiish.smartpdf.domain.repository.RemoteConfigRepository
 import com.satiiish.smartpdf.monetization.ads.AdController
 import com.satiiish.smartpdf.monetization.ads.BannerAdSlot
+import com.satiiish.smartpdf.monetization.consent.ConsentManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -45,7 +47,8 @@ data class HomeUiState(
     val recents: List<RecentDocument> = emptyList(),
     val entitlement: EntitlementState = EntitlementState(),
     val appConfig: AppConfig = AppConfig(),
-    val showAds: Boolean = false
+    val showAds: Boolean = false,
+    val billingEnabled: Boolean = true
 )
 
 @HiltViewModel
@@ -54,6 +57,8 @@ class HomeViewModel @Inject constructor(
     entitlementRepository: EntitlementRepository,
     remoteConfigRepository: RemoteConfigRepository,
     private val evaluator: EntitlementEvaluator,
+    private val featureFlags: AppFeatureFlags,
+    consentManager: ConsentManager,
     val safFileManager: SafFileManager,
     val adController: AdController
 ) : ViewModel() {
@@ -61,13 +66,15 @@ class HomeViewModel @Inject constructor(
     val uiState: StateFlow<HomeUiState> = combine(
         historyRepository.observeRecentDocuments(),
         entitlementRepository.observeEntitlement(),
-        remoteConfigRepository.observeAppConfig()
-    ) { recents, entitlement, config ->
+        remoteConfigRepository.observeAppConfig(),
+        consentManager.consentState
+    ) { recents, entitlement, config, consent ->
         HomeUiState(
             recents = recents.take(4),
             entitlement = entitlement,
             appConfig = config,
-            showAds = evaluator.shouldShowAds(entitlement, config.adsEnabled)
+            showAds = consent.canRequestAds && evaluator.shouldShowAds(entitlement, config.adsEnabled),
+            billingEnabled = featureFlags.billingEnabled
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), HomeUiState())
 
@@ -132,7 +139,7 @@ fun HomeScreen(
                     }
                 },
                 actions = {
-                    if (!state.entitlement.isPremium) {
+                    if (state.billingEnabled && !state.entitlement.isPremium) {
                         FilledTonalButton(
                             onClick = onOpenPremium,
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)

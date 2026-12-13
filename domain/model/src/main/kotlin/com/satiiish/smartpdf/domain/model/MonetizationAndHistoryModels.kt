@@ -42,6 +42,10 @@ data class AppConfig(
     val supportEmail: String = "gitsatish@gmail.com"
 )
 
+data class AppFeatureFlags(
+    val billingEnabled: Boolean = true
+)
+
 enum class ThemeMode {
     SYSTEM,
     LIGHT,

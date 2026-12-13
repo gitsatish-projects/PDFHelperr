@@ -20,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.satiiish.smartpdf.core.ui.SmartPdfTopBar
 import com.satiiish.smartpdf.domain.model.AppConfig
+import com.satiiish.smartpdf.domain.model.AppFeatureFlags
 import com.satiiish.smartpdf.domain.model.ThemeMode
 import com.satiiish.smartpdf.domain.repository.RemoteConfigRepository
 import com.satiiish.smartpdf.domain.repository.SettingsRepository
@@ -36,13 +37,15 @@ import javax.inject.Inject
 data class SettingsUiState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val config: AppConfig = AppConfig(),
-    val consent: ConsentUiState = ConsentUiState()
+    val consent: ConsentUiState = ConsentUiState(),
+    val billingEnabled: Boolean = true
 )
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     remoteConfigRepository: RemoteConfigRepository,
+    private val featureFlags: AppFeatureFlags,
     val consentManager: ConsentManager
 ) : ViewModel() {
 
@@ -51,7 +54,7 @@ class SettingsViewModel @Inject constructor(
         remoteConfigRepository.observeAppConfig(),
         consentManager.consentState
     ) { theme, cfg, consent ->
-        SettingsUiState(theme, cfg, consent)
+        SettingsUiState(theme, cfg, consent, featureFlags.billingEnabled)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SettingsUiState())
 
     fun setThemeMode(mode: ThemeMode) {
@@ -99,12 +102,14 @@ fun SettingsScreen(
             HorizontalDivider()
             Text("Subscription & Privacy", style = MaterialTheme.typography.titleMedium)
 
-            Card(onClick = onOpenSubscription) {
-                ListItem(
-                    leadingContent = { Icon(Icons.Default.WorkspacePremium, contentDescription = null) },
-                    headlineContent = { Text("PDFHelperr Premium") },
-                    supportingContent = { Text("Manage monthly subscription & restore purchases") }
-                )
+            if (state.billingEnabled) {
+                Card(onClick = onOpenSubscription) {
+                    ListItem(
+                        leadingContent = { Icon(Icons.Default.WorkspacePremium, contentDescription = null) },
+                        headlineContent = { Text("PDFHelperr Premium") },
+                        supportingContent = { Text("Manage monthly subscription & restore purchases") }
+                    )
+                }
             }
 
             Card(onClick = onOpenPrivacyInfo) {
