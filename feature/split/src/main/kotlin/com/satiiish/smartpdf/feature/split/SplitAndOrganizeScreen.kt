@@ -232,6 +232,16 @@ fun SplitAndOrganizeScreen(
                 )
             }
 
+            if (state.totalPages == 0 && !state.isProcessing) {
+                Box(modifier = Modifier.weight(1f), contentAlignment = Alignment.Center) {
+                    EmptyStateView(
+                        icon = Icons.Default.ContentCut,
+                        title = "Select a PDF to split or organize",
+                        description = "Extract page ranges (e.g. 1-3, 5), rotate pages 90°, reorder, or delete unwanted pages."
+                    )
+                }
+            }
+
             if (state.totalPages > 0) {
                 TabRow(selectedTabIndex = selectedTab) {
                     Tab(selected = selectedTab == 0, onClick = { selectedTab = 0 }, text = { Text("Split Range") })
